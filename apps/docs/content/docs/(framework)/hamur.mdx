@@ -1,0 +1,77 @@
+---
+title: Hamur
+description: Add Fumadocs to a Hamur app with the React adapter.
+---
+
+## Prerequisites
+
+- A [Hamur](https://hamur.dev) app with `framework: 'react'`.
+- Tailwind CSS 4 through the PostCSS pass of `@hamur/css`.
+
+## Getting Started
+
+Install the packages:
+
+```npm
+npm i fumadocs-core fumadocs-mdx fumadocs-ui@npm:@fumadocs/base-ui @types/mdx
+```
+
+Register the [Bun plugin](/docs/mdx/loader/bun) of Fumadocs MDX in your Hamur config, and import the styles:
+
+<include cwd meta='tab="hamur.config.ts"'>
+  ../../examples/hamur/hamur.config.ts
+</include>
+
+<include cwd meta='tab="app/app.css"'>
+  ../../examples/hamur/app/app.css
+</include>
+
+### Root Provider
+
+Wrap the app inside [Root Provider](/docs/ui/layouts/root-provider) from the root component:
+
+<include cwd meta='title="app/app.tsx"'>
+  ../../examples/hamur/app/app.tsx
+</include>
+
+### Content
+
+Define the docs collection with the [Macro API](/docs/mdx/macro):
+
+<include cwd meta='title="app/lib/source.ts"'>
+  ../../examples/hamur/app/lib/source.ts
+</include>
+
+### Routes
+
+The page tree and the search index are read on the server, through handlers:
+
+<include cwd meta='tab="server/docs.ts"'>
+  ../../examples/hamur/server/docs.ts
+</include>
+
+<include cwd meta='tab="server/index.ts"'>
+  ../../examples/hamur/server/index.ts
+</include>
+
+The docs page loads its data from the handler and renders the MDX content:
+
+<include cwd meta='tab="app/pages/docs/[[...slug]].load.ts"'>
+  ../../examples/hamur/app/pages/docs/[[...slug]].load.ts
+</include>
+
+<include cwd meta='tab="app/pages/docs/[[...slug]].tsx"'>
+  ../../examples/hamur/app/pages/docs/[[...slug]].tsx
+</include>
+
+<include cwd meta='tab="app/components/mdx.tsx"'>
+  ../../examples/hamur/app/components/mdx.tsx
+</include>
+
+<include cwd meta='tab="app/lib/layout.shared.tsx"'>
+  ../../examples/hamur/app/lib/layout.shared.tsx
+</include>
+
+### Done
+
+Run `hamur dev` and open `/docs`. The [Hamur example](https://github.com/fuma-nama/fumadocs/tree/dev/examples/hamur) has the full app.
