@@ -1,0 +1,41 @@
+name: sync-upstream
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  sync:
+    if: github.repository == 'productdevbook/fumadocs'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: hamur
+          fetch-depth: 0
+      - name: Mirror upstream dev and merge it into hamur
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/fuma-nama/fumadocs.git
+          git fetch upstream dev
+          git push origin upstream/dev:refs/heads/dev --force
+          if git merge --no-edit upstream/dev; then
+            git push origin hamur
+          else
+            git merge --abort
+            if [ -z "$(gh issue list --state open --label upstream-conflict --json number -q '.[0].number')" ]; then
+              gh label create upstream-conflict --color B60205 2>/dev/null || true
+              gh issue create --label upstream-conflict \
+                --title "Upstream merge conflict" \
+                --body "Merging fuma-nama/fumadocs@dev ($(git rev-parse --short upstream/dev)) into hamur conflicts. Merge it by hand: git fetch upstream dev && git merge upstream/dev."
+            fi
+            exit 1
+          fi
