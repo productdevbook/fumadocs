@@ -119,6 +119,7 @@
     "./page": "./dist/page.js",
     "./provider/astro": "./dist/provider/astro.js",
     "./provider/base": "./dist/provider/base.js",
+    "./provider/hamur": "./dist/provider/hamur.js",
     "./provider/next": "./dist/provider/next.js",
     "./provider/react-router": "./dist/provider/react-router.js",
     "./provider/tanstack": "./dist/provider/tanstack.js",

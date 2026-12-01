@@ -2763,6 +2763,9 @@ importers:
       '@formatjs/intl-localematcher':
         specifier: ^0.10.1
         version: 0.10.1
+      '@hamur/adapter-react':
+        specifier: link:../../../cati/packages/adapter-react
+        version: link:../../../cati/packages/adapter-react
       '@mdx-js/mdx':
         specifier: ^3.1.1
         version: 3.1.1(supports-color@8.1.1)
